@@ -1,0 +1,1604 @@
+{
+  "1.1": [
+    {
+      "total_sessions": 75,
+      "add_to_cart": 65,
+      "checkout": 55,
+      "purchases": 45,
+      "conversion_rate": 60.0
+    }
+  ],
+  "1.2": [
+    {
+      "device": "tablet",
+      "total_sessions": 25,
+      "add_to_cart": 25,
+      "checkout": 25,
+      "purchases": 15,
+      "conversion_rate": 60.0
+    },
+    {
+      "device": "mobile",
+      "total_sessions": 25,
+      "add_to_cart": 15,
+      "checkout": 15,
+      "purchases": 15,
+      "conversion_rate": 60.0
+    },
+    {
+      "device": "desktop",
+      "total_sessions": 25,
+      "add_to_cart": 25,
+      "checkout": 15,
+      "purchases": 15,
+      "conversion_rate": 60.0
+    }
+  ],
+  "1.3": [
+    {
+      "source": "email",
+      "total_sessions": 19,
+      "add_to_cart": 16,
+      "checkout": 14,
+      "purchases": 12,
+      "conversion_rate": 63.16
+    },
+    {
+      "source": "social",
+      "total_sessions": 18,
+      "add_to_cart": 16,
+      "checkout": 14,
+      "purchases": 11,
+      "conversion_rate": 61.11
+    },
+    {
+      "source": "search",
+      "total_sessions": 20,
+      "add_to_cart": 18,
+      "checkout": 15,
+      "purchases": 12,
+      "conversion_rate": 60.0
+    },
+    {
+      "source": "direct",
+      "total_sessions": 18,
+      "add_to_cart": 15,
+      "checkout": 12,
+      "purchases": 10,
+      "conversion_rate": 55.56
+    }
+  ],
+  "1.4": [
+    {
+      "country": "PL",
+      "total_sessions": 24,
+      "add_to_cart": 21,
+      "checkout": 18,
+      "purchases": 15,
+      "conversion_rate": 62.5
+    },
+    {
+      "country": "DE",
+      "total_sessions": 24,
+      "add_to_cart": 21,
+      "checkout": 18,
+      "purchases": 15,
+      "conversion_rate": 62.5
+    },
+    {
+      "country": "UA",
+      "total_sessions": 27,
+      "add_to_cart": 23,
+      "checkout": 19,
+      "purchases": 15,
+      "conversion_rate": 55.56
+    }
+  ],
+  "1.5": [
+    {
+      "stage": "Перегляд → Кошик",
+      "entered": 75,
+      "continued": 65,
+      "lost": 10,
+      "drop_off_rate": 13.33
+    },
+    {
+      "stage": "Кошик → Оформлення",
+      "entered": 65,
+      "continued": 55,
+      "lost": 10,
+      "drop_off_rate": 15.38
+    },
+    {
+      "stage": "Оформлення → Покупка",
+      "entered": 55,
+      "continued": 45,
+      "lost": 10,
+      "drop_off_rate": 18.18
+    }
+  ],
+  "2.1": [
+    {
+      "sessions_with_cart": 65,
+      "abandoned_carts": 20,
+      "completed_purchases": 45,
+      "abandonment_rate": 30.77
+    }
+  ],
+  "2.2": [
+    {
+      "device": "tablet",
+      "sessions_with_cart": 25,
+      "abandoned_carts": 10,
+      "completed_purchases": 15,
+      "abandonment_rate": 40.0
+    },
+    {
+      "device": "desktop",
+      "sessions_with_cart": 25,
+      "abandoned_carts": 10,
+      "completed_purchases": 15,
+      "abandonment_rate": 40.0
+    },
+    {
+      "device": "mobile",
+      "sessions_with_cart": 15,
+      "abandoned_carts": 0,
+      "completed_purchases": 15,
+      "abandonment_rate": 0.0
+    }
+  ],
+  "2.3": [
+    {
+      "source": "search",
+      "sessions_with_cart": 18,
+      "abandoned_carts": 6,
+      "completed_purchases": 12,
+      "abandonment_rate": 33.33
+    },
+    {
+      "source": "direct",
+      "sessions_with_cart": 15,
+      "abandoned_carts": 5,
+      "completed_purchases": 10,
+      "abandonment_rate": 33.33
+    },
+    {
+      "source": "social",
+      "sessions_with_cart": 16,
+      "abandoned_carts": 5,
+      "completed_purchases": 11,
+      "abandonment_rate": 31.25
+    },
+    {
+      "source": "email",
+      "sessions_with_cart": 16,
+      "abandoned_carts": 4,
+      "completed_purchases": 12,
+      "abandonment_rate": 25.0
+    }
+  ],
+  "2.4": [
+    {
+      "country": "UA",
+      "sessions_with_cart": 23,
+      "abandoned_carts": 8,
+      "completed_purchases": 15,
+      "abandonment_rate": 34.78
+    },
+    {
+      "country": "PL",
+      "sessions_with_cart": 21,
+      "abandoned_carts": 6,
+      "completed_purchases": 15,
+      "abandonment_rate": 28.57
+    },
+    {
+      "country": "DE",
+      "sessions_with_cart": 21,
+      "abandoned_carts": 6,
+      "completed_purchases": 15,
+      "abandonment_rate": 28.57
+    }
+  ],
+  "2.5": [
+    {
+      "abandonment_stage": "Покинуто під час оформлення",
+      "abandoned_sessions": 10,
+      "share_of_abandoned_pct": 50.0
+    },
+    {
+      "abandonment_stage": "Покинуто до оформлення",
+      "abandoned_sessions": 10,
+      "share_of_abandoned_pct": 50.0
+    }
+  ],
+  "3.1": [
+    {
+      "source": "social",
+      "total_sessions": 18,
+      "total_orders": 11,
+      "conversion_rate": 61.11,
+      "revenue": 2103.15,
+      "avg_order_value": 191.2
+    },
+    {
+      "source": "email",
+      "total_sessions": 19,
+      "total_orders": 12,
+      "conversion_rate": 63.16,
+      "revenue": 1947.65,
+      "avg_order_value": 162.3
+    },
+    {
+      "source": "search",
+      "total_sessions": 20,
+      "total_orders": 12,
+      "conversion_rate": 60.0,
+      "revenue": 1607.95,
+      "avg_order_value": 134.0
+    },
+    {
+      "source": "direct",
+      "total_sessions": 18,
+      "total_orders": 10,
+      "conversion_rate": 55.56,
+      "revenue": 962.15,
+      "avg_order_value": 96.22
+    }
+  ],
+  "3.2": [
+    {
+      "source": "social",
+      "total_orders": 11,
+      "revenue": 2103.15,
+      "revenue_share_pct": 31.77
+    },
+    {
+      "source": "email",
+      "total_orders": 12,
+      "revenue": 1947.65,
+      "revenue_share_pct": 29.42
+    },
+    {
+      "source": "search",
+      "total_orders": 12,
+      "revenue": 1607.95,
+      "revenue_share_pct": 24.29
+    },
+    {
+      "source": "direct",
+      "total_orders": 10,
+      "revenue": 962.15,
+      "revenue_share_pct": 14.53
+    }
+  ],
+  "3.3": [
+    {
+      "source": "social",
+      "total_orders": 11,
+      "revenue": 2103.15,
+      "total_cost": 1473.0,
+      "gross_profit": 630.15,
+      "gross_margin_pct": 29.96
+    },
+    {
+      "source": "email",
+      "total_orders": 12,
+      "revenue": 1947.65,
+      "total_cost": 1518.0,
+      "gross_profit": 429.65,
+      "gross_margin_pct": 22.06
+    },
+    {
+      "source": "search",
+      "total_orders": 12,
+      "revenue": 1607.95,
+      "total_cost": 1357.0,
+      "gross_profit": 250.95,
+      "gross_margin_pct": 15.61
+    },
+    {
+      "source": "direct",
+      "total_orders": 10,
+      "revenue": 962.15,
+      "total_cost": 716.0,
+      "gross_profit": 246.15,
+      "gross_margin_pct": 25.58
+    }
+  ],
+  "3.4": [
+    {
+      "source": "direct",
+      "device": "mobile",
+      "total_sessions": 6,
+      "total_orders": 3,
+      "conversion_rate": 50.0,
+      "revenue": 500.0,
+      "avg_order_value": 166.67
+    },
+    {
+      "source": "direct",
+      "device": "desktop",
+      "total_sessions": 7,
+      "total_orders": 4,
+      "conversion_rate": 57.14,
+      "revenue": 276.75,
+      "avg_order_value": 69.19
+    },
+    {
+      "source": "direct",
+      "device": "tablet",
+      "total_sessions": 5,
+      "total_orders": 3,
+      "conversion_rate": 60.0,
+      "revenue": 185.4,
+      "avg_order_value": 61.8
+    },
+    {
+      "source": "email",
+      "device": "mobile",
+      "total_sessions": 8,
+      "total_orders": 5,
+      "conversion_rate": 62.5,
+      "revenue": 969.0,
+      "avg_order_value": 193.8
+    },
+    {
+      "source": "email",
+      "device": "desktop",
+      "total_sessions": 6,
+      "total_orders": 4,
+      "conversion_rate": 66.67,
+      "revenue": 651.7,
+      "avg_order_value": 162.93
+    },
+    {
+      "source": "email",
+      "device": "tablet",
+      "total_sessions": 5,
+      "total_orders": 3,
+      "conversion_rate": 60.0,
+      "revenue": 326.95,
+      "avg_order_value": 108.98
+    },
+    {
+      "source": "search",
+      "device": "desktop",
+      "total_sessions": 7,
+      "total_orders": 4,
+      "conversion_rate": 57.14,
+      "revenue": 712.5,
+      "avg_order_value": 178.13
+    },
+    {
+      "source": "search",
+      "device": "tablet",
+      "total_sessions": 8,
+      "total_orders": 5,
+      "conversion_rate": 62.5,
+      "revenue": 694.85,
+      "avg_order_value": 138.97
+    },
+    {
+      "source": "search",
+      "device": "mobile",
+      "total_sessions": 5,
+      "total_orders": 3,
+      "conversion_rate": 60.0,
+      "revenue": 200.6,
+      "avg_order_value": 66.87
+    },
+    {
+      "source": "social",
+      "device": "mobile",
+      "total_sessions": 6,
+      "total_orders": 4,
+      "conversion_rate": 66.67,
+      "revenue": 1647.0,
+      "avg_order_value": 411.75
+    },
+    {
+      "source": "social",
+      "device": "tablet",
+      "total_sessions": 7,
+      "total_orders": 4,
+      "conversion_rate": 57.14,
+      "revenue": 324.9,
+      "avg_order_value": 81.23
+    },
+    {
+      "source": "social",
+      "device": "desktop",
+      "total_sessions": 5,
+      "total_orders": 3,
+      "conversion_rate": 60.0,
+      "revenue": 131.25,
+      "avg_order_value": 43.75
+    }
+  ],
+  "3.5": [
+    {
+      "traffic_source": "search",
+      "sessions_count": 20,
+      "sessions_share_pct": 26.67
+    },
+    {
+      "traffic_source": "email",
+      "sessions_count": 19,
+      "sessions_share_pct": 25.33
+    },
+    {
+      "traffic_source": "social",
+      "sessions_count": 18,
+      "sessions_share_pct": 24.0
+    },
+    {
+      "traffic_source": "direct",
+      "sessions_count": 18,
+      "sessions_share_pct": 24.0
+    }
+  ],
+  "4.1": [
+    {
+      "customer_id": 5,
+      "recency": 72,
+      "frequency": 5,
+      "monetary": 1238.5
+    },
+    {
+      "customer_id": 15,
+      "recency": 1,
+      "frequency": 5,
+      "monetary": 688.35
+    },
+    {
+      "customer_id": 10,
+      "recency": 36,
+      "frequency": 5,
+      "monetary": 664.8
+    },
+    {
+      "customer_id": 13,
+      "recency": 64,
+      "frequency": 3,
+      "monetary": 519.1
+    },
+    {
+      "customer_id": 4,
+      "recency": 103,
+      "frequency": 4,
+      "monetary": 496.8
+    },
+    {
+      "customer_id": 3,
+      "recency": 135,
+      "frequency": 3,
+      "monetary": 481.75
+    },
+    {
+      "customer_id": 9,
+      "recency": 68,
+      "frequency": 4,
+      "monetary": 457.75
+    },
+    {
+      "customer_id": 14,
+      "recency": 32,
+      "frequency": 4,
+      "monetary": 447.0
+    },
+    {
+      "customer_id": 6,
+      "recency": 160,
+      "frequency": 1,
+      "monetary": 400.0
+    },
+    {
+      "customer_id": 12,
+      "recency": 95,
+      "frequency": 2,
+      "monetary": 385.0
+    },
+    {
+      "customer_id": 7,
+      "recency": 131,
+      "frequency": 2,
+      "monetary": 364.9
+    },
+    {
+      "customer_id": 8,
+      "recency": 99,
+      "frequency": 3,
+      "monetary": 265.8
+    },
+    {
+      "customer_id": 2,
+      "recency": 164,
+      "frequency": 2,
+      "monetary": 172.1
+    },
+    {
+      "customer_id": 1,
+      "recency": 171,
+      "frequency": 2,
+      "monetary": 34.8
+    },
+    {
+      "customer_id": 11,
+      "recency": 127,
+      "frequency": 1,
+      "monetary": 16.25
+    }
+  ],
+  "4.2": [
+    {
+      "customer_id": 15,
+      "recency": 1,
+      "frequency": 5,
+      "monetary": 688.35,
+      "r_score": 5,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_total": 15
+    },
+    {
+      "customer_id": 10,
+      "recency": 36,
+      "frequency": 5,
+      "monetary": 664.8,
+      "r_score": 5,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_total": 15
+    },
+    {
+      "customer_id": 5,
+      "recency": 72,
+      "frequency": 5,
+      "monetary": 1238.5,
+      "r_score": 4,
+      "f_score": 5,
+      "m_score": 5,
+      "rfm_total": 14
+    },
+    {
+      "customer_id": 14,
+      "recency": 32,
+      "frequency": 4,
+      "monetary": 447.0,
+      "r_score": 5,
+      "f_score": 4,
+      "m_score": 3,
+      "rfm_total": 12
+    },
+    {
+      "customer_id": 13,
+      "recency": 64,
+      "frequency": 3,
+      "monetary": 519.1,
+      "r_score": 4,
+      "f_score": 3,
+      "m_score": 4,
+      "rfm_total": 11
+    },
+    {
+      "customer_id": 4,
+      "recency": 103,
+      "frequency": 4,
+      "monetary": 496.8,
+      "r_score": 3,
+      "f_score": 4,
+      "m_score": 4,
+      "rfm_total": 11
+    },
+    {
+      "customer_id": 9,
+      "recency": 68,
+      "frequency": 4,
+      "monetary": 457.75,
+      "r_score": 4,
+      "f_score": 4,
+      "m_score": 3,
+      "rfm_total": 11
+    },
+    {
+      "customer_id": 3,
+      "recency": 135,
+      "frequency": 3,
+      "monetary": 481.75,
+      "r_score": 2,
+      "f_score": 3,
+      "m_score": 4,
+      "rfm_total": 9
+    },
+    {
+      "customer_id": 8,
+      "recency": 99,
+      "frequency": 3,
+      "monetary": 265.8,
+      "r_score": 3,
+      "f_score": 3,
+      "m_score": 2,
+      "rfm_total": 8
+    },
+    {
+      "customer_id": 12,
+      "recency": 95,
+      "frequency": 2,
+      "monetary": 385.0,
+      "r_score": 3,
+      "f_score": 2,
+      "m_score": 2,
+      "rfm_total": 7
+    },
+    {
+      "customer_id": 7,
+      "recency": 131,
+      "frequency": 2,
+      "monetary": 364.9,
+      "r_score": 2,
+      "f_score": 2,
+      "m_score": 2,
+      "rfm_total": 6
+    },
+    {
+      "customer_id": 6,
+      "recency": 160,
+      "frequency": 1,
+      "monetary": 400.0,
+      "r_score": 1,
+      "f_score": 1,
+      "m_score": 3,
+      "rfm_total": 5
+    },
+    {
+      "customer_id": 2,
+      "recency": 164,
+      "frequency": 2,
+      "monetary": 172.1,
+      "r_score": 1,
+      "f_score": 2,
+      "m_score": 1,
+      "rfm_total": 4
+    },
+    {
+      "customer_id": 1,
+      "recency": 171,
+      "frequency": 2,
+      "monetary": 34.8,
+      "r_score": 1,
+      "f_score": 2,
+      "m_score": 1,
+      "rfm_total": 4
+    },
+    {
+      "customer_id": 11,
+      "recency": 127,
+      "frequency": 1,
+      "monetary": 16.25,
+      "r_score": 2,
+      "f_score": 1,
+      "m_score": 1,
+      "rfm_total": 4
+    }
+  ],
+  "4.3": [
+    {
+      "segment": "Champions",
+      "customers_count": 3,
+      "avg_recency": 36.33,
+      "avg_frequency": 5.0,
+      "avg_monetary": 863.88,
+      "total_revenue": 2591.65,
+      "customers_share_pct": 20.0
+    },
+    {
+      "segment": "Others",
+      "customers_count": 8,
+      "avg_recency": 126.38,
+      "avg_frequency": 2.0,
+      "avg_monetary": 269.74,
+      "total_revenue": 2157.95,
+      "customers_share_pct": 53.33
+    },
+    {
+      "segment": "Loyal Customers",
+      "customers_count": 3,
+      "avg_recency": 67.67,
+      "avg_frequency": 4.0,
+      "avg_monetary": 467.18,
+      "total_revenue": 1401.55,
+      "customers_share_pct": 20.0
+    },
+    {
+      "segment": "At Risk",
+      "customers_count": 1,
+      "avg_recency": 135.0,
+      "avg_frequency": 3.0,
+      "avg_monetary": 481.75,
+      "total_revenue": 481.75,
+      "customers_share_pct": 6.67
+    }
+  ],
+  "4.4": [
+    {
+      "frequency": 1,
+      "customers_count": 2,
+      "customers_share_pct": 13.33
+    },
+    {
+      "frequency": 2,
+      "customers_count": 4,
+      "customers_share_pct": 26.67
+    },
+    {
+      "frequency": 3,
+      "customers_count": 3,
+      "customers_share_pct": 20.0
+    },
+    {
+      "frequency": 4,
+      "customers_count": 3,
+      "customers_share_pct": 20.0
+    },
+    {
+      "frequency": 5,
+      "customers_count": 3,
+      "customers_share_pct": 20.0
+    }
+  ],
+  "4.5": [
+    {
+      "customer_id": 5,
+      "orders_count": 5
+    },
+    {
+      "customer_id": 10,
+      "orders_count": 5
+    },
+    {
+      "customer_id": 15,
+      "orders_count": 5
+    },
+    {
+      "customer_id": 4,
+      "orders_count": 4
+    },
+    {
+      "customer_id": 9,
+      "orders_count": 4
+    },
+    {
+      "customer_id": 14,
+      "orders_count": 4
+    },
+    {
+      "customer_id": 3,
+      "orders_count": 3
+    },
+    {
+      "customer_id": 8,
+      "orders_count": 3
+    },
+    {
+      "customer_id": 13,
+      "orders_count": 3
+    },
+    {
+      "customer_id": 1,
+      "orders_count": 2
+    },
+    {
+      "customer_id": 2,
+      "orders_count": 2
+    },
+    {
+      "customer_id": 7,
+      "orders_count": 2
+    },
+    {
+      "customer_id": 12,
+      "orders_count": 2
+    },
+    {
+      "customer_id": 6,
+      "orders_count": 1
+    },
+    {
+      "customer_id": 11,
+      "orders_count": 1
+    }
+  ],
+  "5.1": [
+    {
+      "cohort_month": "2026-01-01",
+      "customers_count": 5
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "customers_count": 5
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "customers_count": 5
+    }
+  ],
+  "5.2": [
+    {
+      "cohort_month": "2026-01-01",
+      "month_number": 0,
+      "cohort_size": 5,
+      "active_customers": 5,
+      "retention_rate": 100.0
+    },
+    {
+      "cohort_month": "2026-01-01",
+      "month_number": 1,
+      "cohort_size": 5,
+      "active_customers": 4,
+      "retention_rate": 80.0
+    },
+    {
+      "cohort_month": "2026-01-01",
+      "month_number": 2,
+      "cohort_size": 5,
+      "active_customers": 3,
+      "retention_rate": 60.0
+    },
+    {
+      "cohort_month": "2026-01-01",
+      "month_number": 3,
+      "cohort_size": 5,
+      "active_customers": 2,
+      "retention_rate": 40.0
+    },
+    {
+      "cohort_month": "2026-01-01",
+      "month_number": 4,
+      "cohort_size": 5,
+      "active_customers": 1,
+      "retention_rate": 20.0
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "month_number": 0,
+      "cohort_size": 5,
+      "active_customers": 5,
+      "retention_rate": 100.0
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "month_number": 1,
+      "cohort_size": 5,
+      "active_customers": 4,
+      "retention_rate": 80.0
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "month_number": 2,
+      "cohort_size": 5,
+      "active_customers": 3,
+      "retention_rate": 60.0
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "month_number": 3,
+      "cohort_size": 5,
+      "active_customers": 2,
+      "retention_rate": 40.0
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "month_number": 4,
+      "cohort_size": 5,
+      "active_customers": 1,
+      "retention_rate": 20.0
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "month_number": 0,
+      "cohort_size": 5,
+      "active_customers": 5,
+      "retention_rate": 100.0
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "month_number": 1,
+      "cohort_size": 5,
+      "active_customers": 4,
+      "retention_rate": 80.0
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "month_number": 2,
+      "cohort_size": 5,
+      "active_customers": 3,
+      "retention_rate": 60.0
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "month_number": 3,
+      "cohort_size": 5,
+      "active_customers": 2,
+      "retention_rate": 40.0
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "month_number": 4,
+      "cohort_size": 5,
+      "active_customers": 1,
+      "retention_rate": 20.0
+    }
+  ],
+  "5.3": [
+    {
+      "cohort_month": "2026-01-01",
+      "cohort_size": 5,
+      "m0": 100.0,
+      "m1": 80.0,
+      "m2": 60.0,
+      "m3": 40.0,
+      "m4": 20.0,
+      "m5": 0.0,
+      "m6": 0.0,
+      "m7": null,
+      "m8": null,
+      "m9": null,
+      "m10": null,
+      "m11": null,
+      "m12": null
+    },
+    {
+      "cohort_month": "2026-02-01",
+      "cohort_size": 5,
+      "m0": 100.0,
+      "m1": 80.0,
+      "m2": 60.0,
+      "m3": 40.0,
+      "m4": 20.0,
+      "m5": 0.0,
+      "m6": null,
+      "m7": null,
+      "m8": null,
+      "m9": null,
+      "m10": null,
+      "m11": null,
+      "m12": null
+    },
+    {
+      "cohort_month": "2026-03-01",
+      "cohort_size": 5,
+      "m0": 100.0,
+      "m1": 80.0,
+      "m2": 60.0,
+      "m3": 40.0,
+      "m4": 20.0,
+      "m5": null,
+      "m6": null,
+      "m7": null,
+      "m8": null,
+      "m9": null,
+      "m10": null,
+      "m11": null,
+      "m12": null
+    }
+  ],
+  "5.4": [
+    {
+      "month_number": 0,
+      "cohorts_count": 3,
+      "total_cohort_customers": 15.0,
+      "active_customers": 15.0,
+      "avg_retention_rate": 100.0
+    },
+    {
+      "month_number": 1,
+      "cohorts_count": 3,
+      "total_cohort_customers": 15.0,
+      "active_customers": 12.0,
+      "avg_retention_rate": 80.0
+    },
+    {
+      "month_number": 2,
+      "cohorts_count": 3,
+      "total_cohort_customers": 15.0,
+      "active_customers": 9.0,
+      "avg_retention_rate": 60.0
+    },
+    {
+      "month_number": 3,
+      "cohorts_count": 3,
+      "total_cohort_customers": 15.0,
+      "active_customers": 6.0,
+      "avg_retention_rate": 40.0
+    },
+    {
+      "month_number": 4,
+      "cohorts_count": 3,
+      "total_cohort_customers": 15.0,
+      "active_customers": 3.0,
+      "avg_retention_rate": 20.0
+    },
+    {
+      "month_number": 5,
+      "cohorts_count": 2,
+      "total_cohort_customers": 10.0,
+      "active_customers": 0.0,
+      "avg_retention_rate": 0.0
+    },
+    {
+      "month_number": 6,
+      "cohorts_count": 1,
+      "total_cohort_customers": 5.0,
+      "active_customers": 0.0,
+      "avg_retention_rate": 0.0
+    }
+  ],
+  "6.3": [
+    {
+      "discount_pct": 0.0,
+      "total_orders": 8,
+      "orders_share_pct": 17.39,
+      "revenue": 2159.0,
+      "avg_order_value": 269.88
+    },
+    {
+      "discount_pct": 5.0,
+      "total_orders": 8,
+      "orders_share_pct": 17.39,
+      "revenue": 1364.2,
+      "avg_order_value": 170.53
+    },
+    {
+      "discount_pct": 10.0,
+      "total_orders": 7,
+      "orders_share_pct": 15.22,
+      "revenue": 510.3,
+      "avg_order_value": 72.9
+    },
+    {
+      "discount_pct": 15.0,
+      "total_orders": 8,
+      "orders_share_pct": 17.39,
+      "revenue": 1169.6,
+      "avg_order_value": 146.2
+    },
+    {
+      "discount_pct": 25.0,
+      "total_orders": 7,
+      "orders_share_pct": 15.22,
+      "revenue": 408.0,
+      "avg_order_value": 58.29
+    },
+    {
+      "discount_pct": 35.0,
+      "total_orders": 8,
+      "orders_share_pct": 17.39,
+      "revenue": 1021.8,
+      "avg_order_value": 127.73
+    }
+  ],
+  "6.4": [
+    {
+      "discount_pct": 0.0,
+      "total_orders": 8,
+      "revenue": 2159.0,
+      "total_cost": 1481.0,
+      "gross_profit": 678.0,
+      "gross_margin_pct": 31.4,
+      "avg_profit_per_order": 84.75
+    },
+    {
+      "discount_pct": 5.0,
+      "total_orders": 8,
+      "revenue": 1364.2,
+      "total_cost": 945.0,
+      "gross_profit": 419.2,
+      "gross_margin_pct": 30.73,
+      "avg_profit_per_order": 52.4
+    },
+    {
+      "discount_pct": 10.0,
+      "total_orders": 7,
+      "revenue": 510.3,
+      "total_cost": 382.0,
+      "gross_profit": 128.3,
+      "gross_margin_pct": 25.14,
+      "avg_profit_per_order": 18.33
+    },
+    {
+      "discount_pct": 15.0,
+      "total_orders": 8,
+      "revenue": 1169.6,
+      "total_cost": 901.0,
+      "gross_profit": 268.6,
+      "gross_margin_pct": 22.97,
+      "avg_profit_per_order": 33.58
+    },
+    {
+      "discount_pct": 25.0,
+      "total_orders": 7,
+      "revenue": 408.0,
+      "total_cost": 331.0,
+      "gross_profit": 77.0,
+      "gross_margin_pct": 18.87,
+      "avg_profit_per_order": 11.0
+    },
+    {
+      "discount_pct": 35.0,
+      "total_orders": 8,
+      "revenue": 1021.8,
+      "total_cost": 1029.0,
+      "gross_profit": -7.2,
+      "gross_margin_pct": -0.7,
+      "avg_profit_per_order": -0.9
+    }
+  ],
+  "6.5": [
+    {
+      "discount_pct": 0.0,
+      "total_orders": 8,
+      "original_revenue": 2159.0,
+      "total_discount_amount": 0.0,
+      "actual_revenue": 2159.0,
+      "effective_discount_pct": 0.0
+    },
+    {
+      "discount_pct": 5.0,
+      "total_orders": 8,
+      "original_revenue": 1436.0,
+      "total_discount_amount": 71.8,
+      "actual_revenue": 1364.2,
+      "effective_discount_pct": 5.0
+    },
+    {
+      "discount_pct": 10.0,
+      "total_orders": 7,
+      "original_revenue": 567.0,
+      "total_discount_amount": 56.7,
+      "actual_revenue": 510.3,
+      "effective_discount_pct": 10.0
+    },
+    {
+      "discount_pct": 15.0,
+      "total_orders": 8,
+      "original_revenue": 1376.0,
+      "total_discount_amount": 206.4,
+      "actual_revenue": 1169.6,
+      "effective_discount_pct": 15.0
+    },
+    {
+      "discount_pct": 25.0,
+      "total_orders": 7,
+      "original_revenue": 544.0,
+      "total_discount_amount": 136.0,
+      "actual_revenue": 408.0,
+      "effective_discount_pct": 25.0
+    },
+    {
+      "discount_pct": 35.0,
+      "total_orders": 8,
+      "original_revenue": 1572.0,
+      "total_discount_amount": 550.2,
+      "actual_revenue": 1021.8,
+      "effective_discount_pct": 35.0
+    }
+  ],
+  "6.6": [
+    {
+      "discount_group": "Без знижки",
+      "orders_count": 8,
+      "avg_order_value_usd": 269.88,
+      "revenue_usd": 2159.0
+    },
+    {
+      "discount_group": "0-10%",
+      "orders_count": 15,
+      "avg_order_value_usd": 124.97,
+      "revenue_usd": 1874.5
+    },
+    {
+      "discount_group": "10-20%",
+      "orders_count": 8,
+      "avg_order_value_usd": 146.2,
+      "revenue_usd": 1169.6
+    },
+    {
+      "discount_group": "20-30%",
+      "orders_count": 7,
+      "avg_order_value_usd": 58.29,
+      "revenue_usd": 408.0
+    },
+    {
+      "discount_group": "Понад 30%",
+      "orders_count": 8,
+      "avg_order_value_usd": 127.73,
+      "revenue_usd": 1021.8
+    }
+  ],
+  "7.1": [
+    {
+      "price_segment": "1. Budget (< $25)",
+      "order_items_count": 17,
+      "units_sold": 19,
+      "avg_unit_price": 17.65,
+      "revenue_before_discounts": 336.0,
+      "total_cost": 149.0
+    },
+    {
+      "price_segment": "2. Economy ($25-49)",
+      "order_items_count": 5,
+      "units_sold": 6,
+      "avg_unit_price": 25.0,
+      "revenue_before_discounts": 150.0,
+      "total_cost": 78.0
+    },
+    {
+      "price_segment": "3. Mid-range ($50-99)",
+      "order_items_count": 12,
+      "units_sold": 16,
+      "avg_unit_price": 65.17,
+      "revenue_before_discounts": 1008.0,
+      "total_cost": 552.0
+    },
+    {
+      "price_segment": "4. Premium ($100-199)",
+      "order_items_count": 15,
+      "units_sold": 19,
+      "avg_unit_price": 118.0,
+      "revenue_before_discounts": 2260.0,
+      "total_cost": 1617.0
+    },
+    {
+      "price_segment": "5. Luxury ($200+)",
+      "order_items_count": 12,
+      "units_sold": 15,
+      "avg_unit_price": 262.5,
+      "revenue_before_discounts": 3900.0,
+      "total_cost": 2673.0
+    }
+  ],
+  "7.2": [
+    {
+      "price_segment": "1. Budget (< $25)",
+      "units_sold": 19,
+      "revenue": 286.8,
+      "total_cost": 149.0,
+      "gross_profit": 137.8,
+      "gross_margin_pct": 48.05,
+      "avg_profit_per_unit": 7.25
+    },
+    {
+      "price_segment": "2. Economy ($25-49)",
+      "units_sold": 6,
+      "revenue": 112.5,
+      "total_cost": 78.0,
+      "gross_profit": 34.5,
+      "gross_margin_pct": 30.67,
+      "avg_profit_per_unit": 5.75
+    },
+    {
+      "price_segment": "3. Mid-range ($50-99)",
+      "units_sold": 16,
+      "revenue": 818.6,
+      "total_cost": 552.0,
+      "gross_profit": 266.6,
+      "gross_margin_pct": 32.57,
+      "avg_profit_per_unit": 16.66
+    },
+    {
+      "price_segment": "4. Premium ($100-199)",
+      "units_sold": 19,
+      "revenue": 1935.0,
+      "total_cost": 1617.0,
+      "gross_profit": 318.0,
+      "gross_margin_pct": 16.43,
+      "avg_profit_per_unit": 16.74
+    },
+    {
+      "price_segment": "5. Luxury ($200+)",
+      "units_sold": 15,
+      "revenue": 3480.0,
+      "total_cost": 2673.0,
+      "gross_profit": 807.0,
+      "gross_margin_pct": 23.19,
+      "avg_profit_per_unit": 53.8
+    }
+  ],
+  "7.3": [
+    {
+      "price_segment": "5. Luxury",
+      "units_sold": 15,
+      "gross_profit": 807.0,
+      "profit_share_pct": 51.6,
+      "units_share_pct": 20.0
+    },
+    {
+      "price_segment": "4. Premium",
+      "units_sold": 19,
+      "gross_profit": 318.0,
+      "profit_share_pct": 20.33,
+      "units_share_pct": 25.33
+    },
+    {
+      "price_segment": "3. Mid-range",
+      "units_sold": 16,
+      "gross_profit": 266.6,
+      "profit_share_pct": 17.05,
+      "units_share_pct": 21.33
+    },
+    {
+      "price_segment": "1. Budget",
+      "units_sold": 19,
+      "gross_profit": 137.8,
+      "profit_share_pct": 8.81,
+      "units_share_pct": 25.33
+    },
+    {
+      "price_segment": "2. Economy",
+      "units_sold": 6,
+      "gross_profit": 34.5,
+      "profit_share_pct": 2.21,
+      "units_share_pct": 8.0
+    }
+  ],
+  "7.4": [
+    {
+      "price_segment": "До 25 USD",
+      "order_item_rows": 17,
+      "units_sold": 19,
+      "avg_unit_price_usd": 17.65,
+      "gross_sales_before_discount_usd": 336.0
+    },
+    {
+      "price_segment": "25-49.99 USD",
+      "order_item_rows": 5,
+      "units_sold": 6,
+      "avg_unit_price_usd": 25.0,
+      "gross_sales_before_discount_usd": 150.0
+    },
+    {
+      "price_segment": "50-99.99 USD",
+      "order_item_rows": 12,
+      "units_sold": 16,
+      "avg_unit_price_usd": 65.17,
+      "gross_sales_before_discount_usd": 1008.0
+    },
+    {
+      "price_segment": "100-199.99 USD",
+      "order_item_rows": 15,
+      "units_sold": 19,
+      "avg_unit_price_usd": 118.0,
+      "gross_sales_before_discount_usd": 2260.0
+    },
+    {
+      "price_segment": "200+ USD",
+      "order_item_rows": 12,
+      "units_sold": 15,
+      "avg_unit_price_usd": 262.5,
+      "gross_sales_before_discount_usd": 3900.0
+    }
+  ],
+  "8.1": [
+    {
+      "product_id": 8,
+      "units_sold": 6,
+      "orders_count": 5,
+      "revenue": 1890.0,
+      "total_cost": 1350.0,
+      "gross_profit": 540.0
+    },
+    {
+      "product_id": 7,
+      "units_sold": 9,
+      "orders_count": 7,
+      "revenue": 1590.0,
+      "total_cost": 1323.0,
+      "gross_profit": 267.0
+    },
+    {
+      "product_id": 9,
+      "units_sold": 8,
+      "orders_count": 6,
+      "revenue": 1015.0,
+      "total_cost": 880.0,
+      "gross_profit": 135.0
+    },
+    {
+      "product_id": 6,
+      "units_sold": 11,
+      "orders_count": 9,
+      "revenue": 920.0,
+      "total_cost": 737.0,
+      "gross_profit": 183.0
+    },
+    {
+      "product_id": 5,
+      "units_sold": 8,
+      "orders_count": 7,
+      "revenue": 463.6,
+      "total_cost": 320.0,
+      "gross_profit": 143.6
+    },
+    {
+      "product_id": 4,
+      "units_sold": 8,
+      "orders_count": 5,
+      "revenue": 355.0,
+      "total_cost": 232.0,
+      "gross_profit": 123.0
+    },
+    {
+      "product_id": 2,
+      "units_sold": 9,
+      "orders_count": 8,
+      "revenue": 181.2,
+      "total_cost": 99.0,
+      "gross_profit": 82.2
+    },
+    {
+      "product_id": 3,
+      "units_sold": 6,
+      "orders_count": 5,
+      "revenue": 112.5,
+      "total_cost": 78.0,
+      "gross_profit": 34.5
+    },
+    {
+      "product_id": 1,
+      "units_sold": 10,
+      "orders_count": 9,
+      "revenue": 105.6,
+      "total_cost": 50.0,
+      "gross_profit": 55.6
+    }
+  ],
+  "8.2": [
+    {
+      "product_id": 8,
+      "units_sold": 6,
+      "revenue": 1890.0,
+      "revenue_share_pct": 28.49,
+      "cumulative_share_pct": 28.49,
+      "abc_category": "A"
+    },
+    {
+      "product_id": 7,
+      "units_sold": 9,
+      "revenue": 1590.0,
+      "revenue_share_pct": 23.97,
+      "cumulative_share_pct": 52.47,
+      "abc_category": "A"
+    },
+    {
+      "product_id": 9,
+      "units_sold": 8,
+      "revenue": 1015.0,
+      "revenue_share_pct": 15.3,
+      "cumulative_share_pct": 67.77,
+      "abc_category": "A"
+    },
+    {
+      "product_id": 6,
+      "units_sold": 11,
+      "revenue": 920.0,
+      "revenue_share_pct": 13.87,
+      "cumulative_share_pct": 81.64,
+      "abc_category": "A"
+    },
+    {
+      "product_id": 5,
+      "units_sold": 8,
+      "revenue": 463.6,
+      "revenue_share_pct": 6.99,
+      "cumulative_share_pct": 88.63,
+      "abc_category": "B"
+    },
+    {
+      "product_id": 4,
+      "units_sold": 8,
+      "revenue": 355.0,
+      "revenue_share_pct": 5.35,
+      "cumulative_share_pct": 93.98,
+      "abc_category": "B"
+    },
+    {
+      "product_id": 2,
+      "units_sold": 9,
+      "revenue": 181.2,
+      "revenue_share_pct": 2.73,
+      "cumulative_share_pct": 96.71,
+      "abc_category": "B"
+    },
+    {
+      "product_id": 3,
+      "units_sold": 6,
+      "revenue": 112.5,
+      "revenue_share_pct": 1.7,
+      "cumulative_share_pct": 98.41,
+      "abc_category": "C"
+    },
+    {
+      "product_id": 1,
+      "units_sold": 10,
+      "revenue": 105.6,
+      "revenue_share_pct": 1.59,
+      "cumulative_share_pct": 100.0,
+      "abc_category": "C"
+    }
+  ],
+  "8.3": [
+    {
+      "abc_category": "A",
+      "products_count": 4,
+      "products_share_pct": 44.44,
+      "units_sold": 34.0,
+      "revenue": 5415.0,
+      "revenue_share_pct": 81.64
+    },
+    {
+      "abc_category": "B",
+      "products_count": 3,
+      "products_share_pct": 33.33,
+      "units_sold": 25.0,
+      "revenue": 999.8,
+      "revenue_share_pct": 15.07
+    },
+    {
+      "abc_category": "C",
+      "products_count": 2,
+      "products_share_pct": 22.22,
+      "units_sold": 16.0,
+      "revenue": 218.1,
+      "revenue_share_pct": 3.29
+    }
+  ],
+  "8.4": [
+    {
+      "product_id": 8,
+      "units_sold": 6,
+      "revenue_usd": 1890.0
+    },
+    {
+      "product_id": 7,
+      "units_sold": 9,
+      "revenue_usd": 1590.0
+    },
+    {
+      "product_id": 9,
+      "units_sold": 8,
+      "revenue_usd": 1015.0
+    },
+    {
+      "product_id": 6,
+      "units_sold": 11,
+      "revenue_usd": 920.0
+    },
+    {
+      "product_id": 5,
+      "units_sold": 8,
+      "revenue_usd": 463.6
+    },
+    {
+      "product_id": 4,
+      "units_sold": 8,
+      "revenue_usd": 355.0
+    },
+    {
+      "product_id": 2,
+      "units_sold": 9,
+      "revenue_usd": 181.2
+    },
+    {
+      "product_id": 3,
+      "units_sold": 6,
+      "revenue_usd": 112.5
+    },
+    {
+      "product_id": 1,
+      "units_sold": 10,
+      "revenue_usd": 105.6
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+payment_method_id,name
+1,card
+2,cash
+3,wallet

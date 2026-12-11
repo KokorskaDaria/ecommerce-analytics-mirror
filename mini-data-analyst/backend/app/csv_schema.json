@@ -1,0 +1,746 @@
+{
+  "categories": {
+    "columns": {
+      "category_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(50)",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "name"
+      ],
+      [
+        "category_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "category_id"
+    ]
+  },
+  "countries": {
+    "columns": {
+      "country_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "code": {
+        "type": "character(2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(100)",
+        "required": false,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "code"
+      ],
+      [
+        "country_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "country_id"
+    ]
+  },
+  "customers": {
+    "columns": {
+      "customer_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(100)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "email": {
+        "type": "character varying(255)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "country_id": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "age": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "signup_date": {
+        "type": "date",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "marketing_opt_in": {
+        "type": "boolean",
+        "required": true,
+        "generated": false,
+        "default": "false"
+      }
+    },
+    "unique": [
+      [
+        "email"
+      ],
+      [
+        "customer_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "country_id"
+        ],
+        "table": "countries",
+        "targets": [
+          "country_id"
+        ]
+      }
+    ],
+    "primary": [
+      "customer_id"
+    ]
+  },
+  "devices": {
+    "columns": {
+      "device_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(20)",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "name"
+      ],
+      [
+        "device_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "device_id"
+    ]
+  },
+  "event_types": {
+    "columns": {
+      "event_type_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(30)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "funnel_step": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "name"
+      ],
+      [
+        "event_type_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "event_type_id"
+    ]
+  },
+  "events": {
+    "columns": {
+      "event_id": {
+        "type": "bigint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "session_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "event_time": {
+        "type": "timestamp without time zone",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "event_type_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "product_id": {
+        "type": "integer",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "qty": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "cart_size": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "event_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "event_type_id"
+        ],
+        "table": "event_types",
+        "targets": [
+          "event_type_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "table": "products",
+        "targets": [
+          "product_id"
+        ]
+      },
+      {
+        "columns": [
+          "session_id"
+        ],
+        "table": "sessions",
+        "targets": [
+          "session_id"
+        ]
+      }
+    ],
+    "primary": [
+      "event_id"
+    ]
+  },
+  "order_items": {
+    "columns": {
+      "order_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "product_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "unit_price_usd": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "unit_cost_usd": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "quantity": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "order_id",
+        "product_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "order_id"
+        ],
+        "table": "orders",
+        "targets": [
+          "order_id"
+        ]
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "table": "products",
+        "targets": [
+          "product_id"
+        ]
+      }
+    ],
+    "primary": [
+      "order_id",
+      "product_id"
+    ]
+  },
+  "orders": {
+    "columns": {
+      "order_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "customer_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "session_id": {
+        "type": "integer",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "order_time": {
+        "type": "timestamp without time zone",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "payment_method_id": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "discount_pct": {
+        "type": "numeric(5,2)",
+        "required": true,
+        "generated": false,
+        "default": "0"
+      },
+      "total_usd": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "order_id"
+      ],
+      [
+        "session_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "table": "customers",
+        "targets": [
+          "customer_id"
+        ]
+      },
+      {
+        "columns": [
+          "payment_method_id"
+        ],
+        "table": "payment_methods",
+        "targets": [
+          "payment_method_id"
+        ]
+      },
+      {
+        "columns": [
+          "session_id"
+        ],
+        "table": "sessions",
+        "targets": [
+          "session_id"
+        ]
+      }
+    ],
+    "primary": [
+      "order_id"
+    ]
+  },
+  "payment_methods": {
+    "columns": {
+      "payment_method_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(30)",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "name"
+      ],
+      [
+        "payment_method_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "payment_method_id"
+    ]
+  },
+  "price_changes": {
+    "columns": {
+      "change_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "product_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "old_price": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "new_price": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "changed_at": {
+        "type": "timestamp without time zone",
+        "required": true,
+        "generated": false,
+        "default": "now()"
+      }
+    },
+    "unique": [
+      [
+        "change_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "product_id"
+        ],
+        "table": "products",
+        "targets": [
+          "product_id"
+        ]
+      }
+    ],
+    "primary": [
+      "change_id"
+    ]
+  },
+  "products": {
+    "columns": {
+      "product_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "category_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(150)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "price_usd": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "cost_usd": {
+        "type": "numeric(10,2)",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "margin_usd": {
+        "type": "numeric(10,2)",
+        "required": false,
+        "generated": true,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "product_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "category_id"
+        ],
+        "table": "categories",
+        "targets": [
+          "category_id"
+        ]
+      }
+    ],
+    "primary": [
+      "product_id"
+    ]
+  },
+  "reviews": {
+    "columns": {
+      "review_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "order_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "product_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "rating": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "review_text": {
+        "type": "text",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "review_time": {
+        "type": "timestamp without time zone",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "review_id"
+      ],
+      [
+        "order_id",
+        "product_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "order_id",
+          "product_id"
+        ],
+        "table": "order_items",
+        "targets": [
+          "order_id",
+          "product_id"
+        ]
+      }
+    ],
+    "primary": [
+      "review_id"
+    ]
+  },
+  "sessions": {
+    "columns": {
+      "session_id": {
+        "type": "integer",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "customer_id": {
+        "type": "integer",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "start_time": {
+        "type": "timestamp without time zone",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "device_id": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "source_id": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      },
+      "country_id": {
+        "type": "smallint",
+        "required": false,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "session_id"
+      ]
+    ],
+    "foreign": [
+      {
+        "columns": [
+          "country_id"
+        ],
+        "table": "countries",
+        "targets": [
+          "country_id"
+        ]
+      },
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "table": "customers",
+        "targets": [
+          "customer_id"
+        ]
+      },
+      {
+        "columns": [
+          "device_id"
+        ],
+        "table": "devices",
+        "targets": [
+          "device_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "traffic_sources",
+        "targets": [
+          "source_id"
+        ]
+      }
+    ],
+    "primary": [
+      "session_id"
+    ]
+  },
+  "traffic_sources": {
+    "columns": {
+      "source_id": {
+        "type": "smallint",
+        "required": true,
+        "generated": false,
+        "default": null
+      },
+      "name": {
+        "type": "character varying(30)",
+        "required": true,
+        "generated": false,
+        "default": null
+      }
+    },
+    "unique": [
+      [
+        "name"
+      ],
+      [
+        "source_id"
+      ]
+    ],
+    "foreign": [],
+    "primary": [
+      "source_id"
+    ]
+  }
+}

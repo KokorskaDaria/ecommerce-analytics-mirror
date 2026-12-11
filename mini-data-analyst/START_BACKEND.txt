@@ -1,0 +1,39 @@
+ЕТАП 2: FASTAPI + POSTGRESQL
+
+ЩО СКОПІЮВАТИ
+Архів має кореневу папку mini-data-analyst.
+- Папку backend додай в УЖЕ НАЯВНУ mini-data-analyst поруч із frontend і analytics.
+- Файли з frontend/src скопіюй у mini-data-analyst/frontend/src із заміною.
+- frontend/.env.example — приклад налаштування для локального frontend.
+- frontend/vite.config.ts скопіюй у наявну папку frontend із заміною (додає локальний проксі /api).
+- analytics в архіві — незмінені файли з поточного дзеркала. Це ті самі джерела, не нова версія формул.
+Не створюй mini-data-analyst/mini-data-analyst або frontend/frontend.
+
+ПЕРШИЙ КРОК НА WINDOWS
+Відкрий папку mini-data-analyst/backend, введи cmd у рядку адреси Провідника.
+Виконай:
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+
+Після цього заповни DATABASE_URL у локальному backend/.env своїм рядком Neon.
+Не надсилай пароль у чат і не завантажуй .env до GitHub.
+
+Запуск:
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+
+Перевірка: http://127.0.0.1:8000/api/ready
+Документація: http://127.0.0.1:8000/docs
+
+Далі в frontend скопіюй .env.example у .env.local і запусти npm run dev.
+Відкритими мають залишатися обидва термінали.
+
+ВАЖЛИВО
+Завантаження коду в GitHub ще не запустить Python backend на Vercel.
+На цьому етапі перевіряємо frontend і FastAPI локально, а дані читаємо з Neon.
+Публікація backend — наступний крок після підтвердження /api/ready.
+Докладна інструкція та тести — backend/README.md.
+
+ЩО ЩЕ НЕ ЗРОБЛЕНО
+Імпорт CSV і зберігання користувацьких наборів на сервері — наступний етап.
+Справжній датасет тут не перевірено: у середовищі розробки немає твого DATABASE_URL.

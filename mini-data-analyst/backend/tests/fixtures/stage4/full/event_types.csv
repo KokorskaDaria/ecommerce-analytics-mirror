@@ -1,0 +1,5 @@
+event_type_id,name,funnel_step
+1,view,1
+2,cart,2
+3,checkout,3
+4,purchase,4

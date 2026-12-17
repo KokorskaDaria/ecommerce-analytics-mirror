@@ -1,0 +1,21 @@
+customer_id,name,email,country_id,age,signup_date,marketing_opt_in
+1,Тестовий покупець 01,buyer1@example.invalid,1,21,2025-12-20,true
+2,Тестовий покупець 02,buyer2@example.invalid,2,22,2025-12-20,false
+3,Тестовий покупець 03,buyer3@example.invalid,3,23,2025-12-20,true
+4,Тестовий покупець 04,buyer4@example.invalid,1,24,2025-12-20,false
+5,Тестовий покупець 05,buyer5@example.invalid,2,25,2025-12-20,true
+6,Тестовий покупець 06,buyer6@example.invalid,3,26,2025-12-20,false
+7,Тестовий покупець 07,buyer7@example.invalid,1,27,2025-12-20,true
+8,Тестовий покупець 08,buyer8@example.invalid,2,28,2025-12-20,false
+9,Тестовий покупець 09,buyer9@example.invalid,3,29,2025-12-20,true
+10,Тестовий покупець 10,buyer10@example.invalid,1,30,2025-12-20,false
+11,Тестовий покупець 11,buyer11@example.invalid,2,31,2025-12-20,true
+12,Тестовий покупець 12,buyer12@example.invalid,3,32,2025-12-20,false
+13,Тестовий покупець 13,buyer13@example.invalid,1,33,2025-12-20,true
+14,Тестовий покупець 14,buyer14@example.invalid,2,34,2025-12-20,false
+15,Тестовий покупець 15,buyer15@example.invalid,3,35,2025-12-20,true
+16,Тестовий покупець 16,buyer16@example.invalid,1,36,2025-12-20,false
+17,Тестовий покупець 17,buyer17@example.invalid,2,37,2025-12-20,true
+18,Тестовий покупець 18,buyer18@example.invalid,3,38,2025-12-20,false
+19,Тестовий покупець 19,buyer19@example.invalid,1,39,2025-12-20,true
+20,Тестовий покупець 20,buyer20@example.invalid,2,40,2025-12-20,false

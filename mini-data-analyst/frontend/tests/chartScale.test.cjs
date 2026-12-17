@@ -1,0 +1,31 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const ts=require('typescript');
+const source=fs.readFileSync(path.join(__dirname,'../src/chartScale.ts'),'utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const context={exports:{},Intl};vm.runInNewContext(compiled,context);
+const {focusedDomain,zeroDomain,closeValues,exactNumber,axisNumber,detailBarBase,barInterval,shareOfTotal,roundedTicks}=context.exports;
+let tests=0;
+function check(name,fn){fn();tests++;console.log('OK',name)}
+check('detect close rates; equal/zero/single do not qualify',()=>{assert(closeValues([99.01,99.07]));assert(!closeValues([0,0]));assert(!closeValues([10,10]));assert(!closeValues([10]));assert(!closeValues([null,4]));assert(!closeValues([1,10]));});
+check('bar domains always include zero and every value',()=>{for(const data of [[99.01,99.07],[2,5],[-8,-2],[-2,3],[0,0],[0]]){const [a,b]=zeroDomain(data);assert(a<=0&&b>=0&&a<b);data.forEach(v=>assert(v>=a&&v<=b));}});
+check('focused axes preserve close values and expand constant data',()=>{for(const data of [[99.01,99.07],[5,5],[0,0],[-5,-4],[1000000000.01,1000000000.02]]){const [a,b]=focusedDomain(data);assert(a<b);data.forEach(v=>assert(v>=a&&v<=b));}assert(focusedDomain([99.01,99.07])[0]>98);});
+check('valid percentages stay within 0–100, out-of-range values are never clipped',()=>{for(const data of [[0,0],[100,100],[.1,.2],[99.01,99.07]]){const [a,b]=focusedDomain(data,true);assert(a>=0&&b<=100);data.forEach(v=>assert(v>=a&&v<=b));}const [a,b]=focusedDomain([-15,110],true);assert(a<=-15&&b>=110);});
+check('invalid values are ignored, null never becomes a zero',()=>{const [a,b]=focusedDomain([null,undefined,NaN,Infinity,10,11]);assert(a>9&&b<12);assert.equal(exactNumber(null),'—');assert.equal(exactNumber(0),'0');});
+check('labels distinguish nearby values and ticks',()=>{assert.notEqual(exactNumber(99.01),exactNumber(99.07));assert.notEqual(axisNumber(99.01,[99,99.1]),axisNumber(99.07,[99,99.1]));assert.notEqual(exactNumber(.0000000001),exactNumber(.0000000002));});
+check('domains do not mutate source values',()=>{const data=Object.freeze([99.01,99.07,null]);focusedDomain(data);zeroDomain(data);closeValues(data);assert.deepEqual(data,[99.01,99.07,null]);});
+check('broad ranges and negatives remain finite and contained',()=>{let seed=21;for(let i=0;i<1000;i++){seed=(seed*1664525+1013904223)>>>0;const a=(seed/2**32-.5)*10**(i%10);seed=(seed*1664525+1013904223)>>>0;const b=a+(seed/2**32)*10**(i%5);for(const domain of [focusedDomain([a,b]),zeroDomain([a,b])])assert(domain.every(Number.isFinite)&&domain[0]<=a&&domain[1]>=b&&domain[0]<domain[1]);}});
+check('detail bars preserve exact endpoints inside zoomed domain',()=>{const values=[28.01,27.99,27.74];const domain=focusedDomain(values,true);const base=detailBarBase(domain,values);assert.equal(base,domain[0]);for(const value of values){const [lo,hi]=barInterval(value,base);assert.equal(hi,value);assert.equal(lo,base);assert(lo>=domain[0]&&hi<=domain[1]);assert(hi>lo);}});
+check('negative and mixed bars use a correct baseline; missing values remain missing',()=>{assert.deepEqual(Array.from(barInterval(-5,0)),[-5,0]);assert.equal(detailBarBase([-6,-3],[-5,-4]),-3);assert.equal(detailBarBase([-6,3],[-5,2]),0);assert.equal(barInterval(null,0),null);assert.equal(barInterval(NaN,0),null);});
+check('donut percentages follow actual amounts; zero total is undefined',()=>{assert.equal(shareOfTotal(25,100),25);assert.equal(shareOfTotal(0,100),0);assert.equal(shareOfTotal(0,0),null);assert.equal(shareOfTotal(null,100),null);assert.equal(shareOfTotal(-1,100),null);});
+check('detail for 95, 97, 99 uses clean ticks and preserves exact values',()=>{
+ const data=[95,97,99];
+ const range=focusedDomain(data,true);
+ const ticks=Array.from(roundedTicks(range));
+ assert(range[0]>0&&range[0]<=95&&range[1]>=99&&range[1]<=100);
+ assert(ticks.length>=2&&ticks.every(Number.isInteger));
+ assert.deepEqual(data,[95,97,99]);
+});
+console.log(`${tests} chart-scale tests passed`);

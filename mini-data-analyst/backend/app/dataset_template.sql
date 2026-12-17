@@ -1,0 +1,499 @@
+CREATE FUNCTION __DATASET_SCHEMA__.fn_check_review_time() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO __DATASET_SCHEMA__, pg_catalog
+    AS $$
+DECLARE
+    v_order_time TIMESTAMP;
+BEGIN
+    SELECT order_time INTO v_order_time FROM orders WHERE order_id = NEW.order_id;
+    IF NEW.review_time < v_order_time THEN
+        RAISE EXCEPTION 'Відгук (%) не може бути раніше за замовлення % (%)',
+                        NEW.review_time, NEW.order_id, v_order_time;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE FUNCTION __DATASET_SCHEMA__.fn_log_price_change() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO __DATASET_SCHEMA__, pg_catalog
+    AS $$
+BEGIN
+    INSERT INTO price_changes (product_id, old_price, new_price)
+    VALUES (OLD.product_id, OLD.price_usd, NEW.price_usd);
+    RETURN NEW;
+END;
+$$;
+
+CREATE TABLE __DATASET_SCHEMA__.categories (
+    category_id smallint NOT NULL,
+    name character varying(50) NOT NULL
+);
+
+CREATE TABLE __DATASET_SCHEMA__.countries (
+    country_id smallint NOT NULL,
+    code character(2) NOT NULL,
+    name character varying(100),
+    CONSTRAINT countries_code_check CHECK ((code ~ '^[A-Z]{2}$'::text))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.customers (
+    customer_id integer NOT NULL,
+    name character varying(100) NOT NULL,
+    email character varying(255) NOT NULL,
+    country_id smallint,
+    age smallint,
+    signup_date date NOT NULL,
+    marketing_opt_in boolean DEFAULT false NOT NULL,
+    CONSTRAINT customers_age_check CHECK (((age >= 14) AND (age <= 120)))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.devices (
+    device_id smallint NOT NULL,
+    name character varying(20) NOT NULL
+);
+
+CREATE TABLE __DATASET_SCHEMA__.event_types (
+    event_type_id smallint NOT NULL,
+    name character varying(30) NOT NULL,
+    funnel_step smallint,
+    CONSTRAINT event_types_funnel_step_check CHECK ((funnel_step > 0))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.events (
+    event_id bigint NOT NULL,
+    session_id integer NOT NULL,
+    event_time timestamp without time zone NOT NULL,
+    event_type_id smallint NOT NULL,
+    product_id integer,
+    qty smallint,
+    cart_size smallint,
+    CONSTRAINT events_cart_size_check CHECK ((cart_size >= 0)),
+    CONSTRAINT events_qty_check CHECK ((qty > 0))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.order_items (
+    order_id integer NOT NULL,
+    product_id integer NOT NULL,
+    unit_price_usd numeric(10,2) NOT NULL,
+    unit_cost_usd numeric(10,2) NOT NULL,
+    quantity smallint NOT NULL,
+    CONSTRAINT order_items_quantity_check CHECK ((quantity > 0)),
+    CONSTRAINT order_items_unit_cost_usd_check CHECK ((unit_cost_usd >= (0)::numeric)),
+    CONSTRAINT order_items_unit_price_usd_check CHECK ((unit_price_usd >= (0)::numeric))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.orders (
+    order_id integer NOT NULL,
+    customer_id integer NOT NULL,
+    session_id integer,
+    order_time timestamp without time zone NOT NULL,
+    payment_method_id smallint,
+    discount_pct numeric(5,2) DEFAULT 0 NOT NULL,
+    total_usd numeric(10,2) NOT NULL,
+    CONSTRAINT orders_discount_pct_check CHECK (((discount_pct >= (0)::numeric) AND (discount_pct <= (100)::numeric))),
+    CONSTRAINT orders_total_usd_check CHECK ((total_usd >= (0)::numeric))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.payment_methods (
+    payment_method_id smallint NOT NULL,
+    name character varying(30) NOT NULL
+);
+
+CREATE TABLE __DATASET_SCHEMA__.price_changes (
+    change_id integer NOT NULL,
+    product_id integer NOT NULL,
+    old_price numeric(10,2) NOT NULL,
+    new_price numeric(10,2) NOT NULL,
+    changed_at timestamp without time zone DEFAULT now() NOT NULL
+);
+
+CREATE TABLE __DATASET_SCHEMA__.products (
+    product_id integer NOT NULL,
+    category_id smallint NOT NULL,
+    name character varying(150) NOT NULL,
+    price_usd numeric(10,2) NOT NULL,
+    cost_usd numeric(10,2) NOT NULL,
+    margin_usd numeric(10,2) GENERATED ALWAYS AS ((price_usd - cost_usd)) STORED,
+    CONSTRAINT products_cost_usd_check CHECK ((cost_usd >= (0)::numeric)),
+    CONSTRAINT products_price_usd_check CHECK ((price_usd >= (0)::numeric))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.reviews (
+    review_id integer NOT NULL,
+    order_id integer NOT NULL,
+    product_id integer NOT NULL,
+    rating smallint NOT NULL,
+    review_text text,
+    review_time timestamp without time zone NOT NULL,
+    CONSTRAINT reviews_rating_check CHECK (((rating >= 1) AND (rating <= 5)))
+);
+
+CREATE TABLE __DATASET_SCHEMA__.sessions (
+    session_id integer NOT NULL,
+    customer_id integer,
+    start_time timestamp without time zone NOT NULL,
+    device_id smallint,
+    source_id smallint,
+    country_id smallint
+);
+
+CREATE TABLE __DATASET_SCHEMA__.traffic_sources (
+    source_id smallint NOT NULL,
+    name character varying(30) NOT NULL
+);
+
+ALTER TABLE __DATASET_SCHEMA__.categories ALTER COLUMN category_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.categories_category_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.countries ALTER COLUMN country_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.countries_country_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.customers ALTER COLUMN customer_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.customers_customer_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.devices ALTER COLUMN device_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.devices_device_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.event_types ALTER COLUMN event_type_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.event_types_event_type_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.events ALTER COLUMN event_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.events_event_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.orders ALTER COLUMN order_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.orders_order_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.payment_methods ALTER COLUMN payment_method_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.payment_methods_payment_method_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.price_changes ALTER COLUMN change_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.price_changes_change_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.products ALTER COLUMN product_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.products_product_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.reviews ALTER COLUMN review_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.reviews_review_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.sessions ALTER COLUMN session_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.sessions_session_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE __DATASET_SCHEMA__.traffic_sources ALTER COLUMN source_id ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME __DATASET_SCHEMA__.traffic_sources_source_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.categories
+    ADD CONSTRAINT categories_name_key UNIQUE (name);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.categories
+    ADD CONSTRAINT categories_pkey PRIMARY KEY (category_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.countries
+    ADD CONSTRAINT countries_code_key UNIQUE (code);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.countries
+    ADD CONSTRAINT countries_pkey PRIMARY KEY (country_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.customers
+    ADD CONSTRAINT customers_email_key UNIQUE (email);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.customers
+    ADD CONSTRAINT customers_pkey PRIMARY KEY (customer_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.devices
+    ADD CONSTRAINT devices_name_key UNIQUE (name);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.devices
+    ADD CONSTRAINT devices_pkey PRIMARY KEY (device_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.event_types
+    ADD CONSTRAINT event_types_name_key UNIQUE (name);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.event_types
+    ADD CONSTRAINT event_types_pkey PRIMARY KEY (event_type_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.events
+    ADD CONSTRAINT events_pkey PRIMARY KEY (event_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.order_items
+    ADD CONSTRAINT order_items_pkey PRIMARY KEY (order_id, product_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.orders
+    ADD CONSTRAINT orders_pkey PRIMARY KEY (order_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.orders
+    ADD CONSTRAINT orders_session_id_key UNIQUE (session_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.payment_methods
+    ADD CONSTRAINT payment_methods_name_key UNIQUE (name);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.payment_methods
+    ADD CONSTRAINT payment_methods_pkey PRIMARY KEY (payment_method_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.price_changes
+    ADD CONSTRAINT price_changes_pkey PRIMARY KEY (change_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.products
+    ADD CONSTRAINT products_pkey PRIMARY KEY (product_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.reviews
+    ADD CONSTRAINT reviews_pkey PRIMARY KEY (review_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.sessions
+    ADD CONSTRAINT sessions_pkey PRIMARY KEY (session_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.traffic_sources
+    ADD CONSTRAINT traffic_sources_name_key UNIQUE (name);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.traffic_sources
+    ADD CONSTRAINT traffic_sources_pkey PRIMARY KEY (source_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.reviews
+    ADD CONSTRAINT uq_reviews_order_item UNIQUE (order_id, product_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.customers
+    ADD CONSTRAINT customers_country_id_fkey FOREIGN KEY (country_id) REFERENCES __DATASET_SCHEMA__.countries(country_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.events
+    ADD CONSTRAINT events_event_type_id_fkey FOREIGN KEY (event_type_id) REFERENCES __DATASET_SCHEMA__.event_types(event_type_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.events
+    ADD CONSTRAINT events_product_id_fkey FOREIGN KEY (product_id) REFERENCES __DATASET_SCHEMA__.products(product_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.events
+    ADD CONSTRAINT events_session_id_fkey FOREIGN KEY (session_id) REFERENCES __DATASET_SCHEMA__.sessions(session_id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.reviews
+    ADD CONSTRAINT fk_reviews_order_item FOREIGN KEY (order_id, product_id) REFERENCES __DATASET_SCHEMA__.order_items(order_id, product_id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.order_items
+    ADD CONSTRAINT order_items_order_id_fkey FOREIGN KEY (order_id) REFERENCES __DATASET_SCHEMA__.orders(order_id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.order_items
+    ADD CONSTRAINT order_items_product_id_fkey FOREIGN KEY (product_id) REFERENCES __DATASET_SCHEMA__.products(product_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.orders
+    ADD CONSTRAINT orders_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES __DATASET_SCHEMA__.customers(customer_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.orders
+    ADD CONSTRAINT orders_payment_method_id_fkey FOREIGN KEY (payment_method_id) REFERENCES __DATASET_SCHEMA__.payment_methods(payment_method_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.orders
+    ADD CONSTRAINT orders_session_id_fkey FOREIGN KEY (session_id) REFERENCES __DATASET_SCHEMA__.sessions(session_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.price_changes
+    ADD CONSTRAINT price_changes_product_id_fkey FOREIGN KEY (product_id) REFERENCES __DATASET_SCHEMA__.products(product_id) ON DELETE CASCADE;
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.products
+    ADD CONSTRAINT products_category_id_fkey FOREIGN KEY (category_id) REFERENCES __DATASET_SCHEMA__.categories(category_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.sessions
+    ADD CONSTRAINT sessions_country_id_fkey FOREIGN KEY (country_id) REFERENCES __DATASET_SCHEMA__.countries(country_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.sessions
+    ADD CONSTRAINT sessions_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES __DATASET_SCHEMA__.customers(customer_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.sessions
+    ADD CONSTRAINT sessions_device_id_fkey FOREIGN KEY (device_id) REFERENCES __DATASET_SCHEMA__.devices(device_id);
+
+ALTER TABLE ONLY __DATASET_SCHEMA__.sessions
+    ADD CONSTRAINT sessions_source_id_fkey FOREIGN KEY (source_id) REFERENCES __DATASET_SCHEMA__.traffic_sources(source_id);
+
+CREATE INDEX ix_customers_country ON __DATASET_SCHEMA__.customers USING btree (country_id);
+
+CREATE INDEX ix_events_product_type ON __DATASET_SCHEMA__.events USING btree (product_id, event_type_id);
+
+CREATE INDEX ix_events_session_time ON __DATASET_SCHEMA__.events USING btree (session_id, event_time);
+
+CREATE INDEX ix_events_type ON __DATASET_SCHEMA__.events USING btree (event_type_id);
+
+CREATE INDEX ix_order_items_product ON __DATASET_SCHEMA__.order_items USING btree (product_id);
+
+CREATE INDEX ix_orders_customer_time ON __DATASET_SCHEMA__.orders USING btree (customer_id, order_time);
+
+CREATE INDEX ix_products_category ON __DATASET_SCHEMA__.products USING btree (category_id);
+
+CREATE INDEX ix_sessions_customer ON __DATASET_SCHEMA__.sessions USING btree (customer_id, start_time);
+
+CREATE TRIGGER trg_products_price_change AFTER UPDATE OF price_usd ON __DATASET_SCHEMA__.products FOR EACH ROW WHEN ((old.price_usd IS DISTINCT FROM new.price_usd)) EXECUTE FUNCTION __DATASET_SCHEMA__.fn_log_price_change();
+
+CREATE TRIGGER trg_reviews_check_time BEFORE INSERT OR UPDATE OF review_time, order_id ON __DATASET_SCHEMA__.reviews FOR EACH ROW EXECUTE FUNCTION __DATASET_SCHEMA__.fn_check_review_time();
+
+CREATE VIEW __DATASET_SCHEMA__.v_order_details AS
+ SELECT o.order_id,
+    o.order_time,
+    o.customer_id,
+    cu.age,
+    cu.marketing_opt_in,
+    o.session_id,
+    d.name AS device,
+    ts.name AS source,
+    co.code AS country,
+    pm.name AS payment_method,
+    o.discount_pct,
+    it.items_count,
+    it.units_count,
+    it.subtotal_usd,
+    o.total_usd,
+    (it.subtotal_usd - o.total_usd) AS discount_usd,
+    it.margin_before_discount_usd
+   FROM (((((((__DATASET_SCHEMA__.orders o
+     JOIN __DATASET_SCHEMA__.customers cu ON ((cu.customer_id = o.customer_id)))
+     LEFT JOIN __DATASET_SCHEMA__.sessions s ON ((s.session_id = o.session_id)))
+     LEFT JOIN __DATASET_SCHEMA__.devices d ON ((d.device_id = s.device_id)))
+     LEFT JOIN __DATASET_SCHEMA__.traffic_sources ts ON ((ts.source_id = s.source_id)))
+     LEFT JOIN __DATASET_SCHEMA__.countries co ON ((co.country_id = s.country_id)))
+     LEFT JOIN __DATASET_SCHEMA__.payment_methods pm ON ((pm.payment_method_id = o.payment_method_id)))
+     LEFT JOIN ( SELECT order_items.order_id,
+            count(*) AS items_count,
+            sum(order_items.quantity) AS units_count,
+            sum((order_items.unit_price_usd * (order_items.quantity)::numeric)) AS subtotal_usd,
+            sum(((order_items.unit_price_usd - order_items.unit_cost_usd) * (order_items.quantity)::numeric)) AS margin_before_discount_usd
+           FROM __DATASET_SCHEMA__.order_items
+          GROUP BY order_items.order_id) it ON ((it.order_id = o.order_id)));
+
+CREATE VIEW __DATASET_SCHEMA__.v_order_items_ext AS
+ SELECT oi.order_id,
+    oi.product_id,
+    p.name AS product_name,
+    c.name AS category,
+    oi.unit_price_usd,
+    oi.unit_cost_usd,
+    oi.quantity,
+    (oi.unit_price_usd * (oi.quantity)::numeric) AS line_total_usd,
+    ((oi.unit_price_usd - oi.unit_cost_usd) * (oi.quantity)::numeric) AS line_margin_usd
+   FROM ((__DATASET_SCHEMA__.order_items oi
+     JOIN __DATASET_SCHEMA__.products p ON ((p.product_id = oi.product_id)))
+     JOIN __DATASET_SCHEMA__.categories c ON ((c.category_id = p.category_id)));
+
+CREATE VIEW __DATASET_SCHEMA__.v_product_stats AS
+ SELECT p.product_id,
+    p.name,
+    c.name AS category,
+    p.price_usd,
+    p.cost_usd,
+    p.margin_usd,
+    COALESCE(ev.events_total, (0)::bigint) AS events_total,
+    COALESCE(ev.sessions_reached, (0)::bigint) AS sessions_reached,
+    COALESCE(sl.orders_count, (0)::bigint) AS orders_count,
+    COALESCE(sl.units_sold, (0)::bigint) AS units_sold,
+    COALESCE(sl.revenue_usd, (0)::numeric) AS revenue_usd,
+    rv.avg_rating,
+    COALESCE(rv.reviews_count, (0)::bigint) AS reviews_count
+   FROM ((((__DATASET_SCHEMA__.products p
+     JOIN __DATASET_SCHEMA__.categories c ON ((c.category_id = p.category_id)))
+     LEFT JOIN ( SELECT events.product_id,
+            count(*) AS events_total,
+            count(DISTINCT events.session_id) AS sessions_reached
+           FROM __DATASET_SCHEMA__.events
+          WHERE (events.product_id IS NOT NULL)
+          GROUP BY events.product_id) ev ON ((ev.product_id = p.product_id)))
+     LEFT JOIN ( SELECT order_items.product_id,
+            count(DISTINCT order_items.order_id) AS orders_count,
+            sum(order_items.quantity) AS units_sold,
+            sum((order_items.unit_price_usd * (order_items.quantity)::numeric)) AS revenue_usd
+           FROM __DATASET_SCHEMA__.order_items
+          GROUP BY order_items.product_id) sl ON ((sl.product_id = p.product_id)))
+     LEFT JOIN ( SELECT reviews.product_id,
+            round(avg(reviews.rating), 2) AS avg_rating,
+            count(*) AS reviews_count
+           FROM __DATASET_SCHEMA__.reviews
+          GROUP BY reviews.product_id) rv ON ((rv.product_id = p.product_id)));
+
+CREATE OR REPLACE VIEW __DATASET_SCHEMA__.v_session_funnel AS
+ SELECT s.session_id,
+    s.customer_id,
+    s.start_time,
+    d.name AS device,
+    ts.name AS source,
+    co.code AS country,
+    count(e.event_id) AS events_count,
+    max(et.funnel_step) AS max_funnel_step,
+    (max(e.event_time) - s.start_time) AS session_duration,
+    (o.order_id IS NOT NULL) AS has_order
+   FROM ((((((__DATASET_SCHEMA__.sessions s
+     LEFT JOIN __DATASET_SCHEMA__.events e ON ((e.session_id = s.session_id)))
+     LEFT JOIN __DATASET_SCHEMA__.event_types et ON ((et.event_type_id = e.event_type_id)))
+     LEFT JOIN __DATASET_SCHEMA__.devices d ON ((d.device_id = s.device_id)))
+     LEFT JOIN __DATASET_SCHEMA__.traffic_sources ts ON ((ts.source_id = s.source_id)))
+     LEFT JOIN __DATASET_SCHEMA__.countries co ON ((co.country_id = s.country_id)))
+     LEFT JOIN __DATASET_SCHEMA__.orders o ON ((o.session_id = s.session_id)))
+  GROUP BY s.session_id, d.name, ts.name, co.code, o.order_id;

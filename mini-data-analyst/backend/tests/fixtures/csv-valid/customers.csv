@@ -1,0 +1,2 @@
+﻿customer_id,name,email,country_id,age,signup_date,marketing_opt_in
+1,Тестовий покупець,test@example.invalid,1,22,2026-01-01,true
